@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гаухар — Менеджер отдела продаж | Строительство ангаров</title>
+    <meta name="description" content="Производство и строительство каркасных и арочных металлических ангаров под ключ по всему Казахстану. Прямой контакт менеджера: +7 700 410 8994.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0e1116;
+            --bg-card: #161b24;
+            --accent: #e5a93c;
+            --accent-hover: #f3b84b;
+            --whatsapp: #25D366;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(229, 169, 60, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.06), transparent 40%);
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 24px 16px 60px;
+        }
+
+        /* Карточка менеджера (Hero) */
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #b8860b, var(--accent), #f7d08a);
+        }
+
+        .badge-company {
+            display: inline-block;
+            background: rgba(229, 169, 60, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(229, 169, 60, 0.3);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        .avatar-wrapper {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent), #374151);
+            position: relative;
+        }
+
+        .avatar-monogram {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1f2735, #131720);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 18px;
+            height: 18px;
+            background: var(--whatsapp);
+            border: 3px solid var(--bg-card);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .role {
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 480px;
+            margin: 0 auto 22px;
+        }
+
+        /* Кнопки связи */
+        .cta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #07190e;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #2be06e;
+        }
+
+        .btn-call {
+            background-color: var(--accent);
+            color: #111317;
+        }
+
+        .btn-call:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-vcard {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-vcard:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Секции */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 32px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* Карточки направлений */
+        .cards-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .hangar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            transition: border-color 0.2s ease;
+        }
+
+        .hangar-card:hover {
+            border-color: rgba(229, 169, 60, 0.4);
+        }
+
+        .hangar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .hangar-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .hangar-tag {
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .hangar-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .specs-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .spec-pill {
+            font-size: 12px;
+            background: #0e1116;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 8px;
+            color: #d1d5db;
+        }
+
+        /* Цифры завода */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        /* Быстрый запрос расчета */
+        .calc-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(229, 169, 60, 0.25);
+            border-radius: 18px;
+            padding: 22px 20px;
+            margin-top: 28px;
+        }
+
+        .calc-box h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .calc-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        select, input {
+            width: 100%;
+            background: #0e1116;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 12px;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--accent);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 36px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 480px) {
+            .cta-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Главная визитка менеджера -->
+    <div class="profile-card">
+        <div class="badge-company">Завод металлоконструкций • Под ключ</div>
+        
+        <div class="avatar-wrapper">
+            <div class="avatar-monogram">Г</div>
+            <div class="online-dot" title="На связи"></div>
+        </div>
+
+        <h1>Гаухар</h1>
+        <div class="role">Менеджер отдела продаж</div>
+        <p class="bio">
+            Расчёт стоимости, подбор конструктива и сопровождение строительства каркасных и арочных металлических ангаров под задачи вашего бизнеса.
+        </p>
+
+        <div class="cta-grid">
+            <a href="https://wa.me/77004108994?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%93%D0%B0%D1%83%D1%85%D0%B0%D1%80!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B0." target="_blank" class="btn btn-whatsapp">
+                Написать в WhatsApp
+            </a>
+            <a href="tel:+77004108994" class="btn btn-call">
+                +7 700 410 8994
+            </a>
+        </div>
+
+        <button onclick="downloadVCard()" class="btn btn-vcard">
+            Сохранить контакт в телефон (vCard)
+        </button>
+    </div>
+
+    <!-- Преимущества -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-num">от 25 дней</div>
+            <div class="stat-label">Производство и монтаж</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">Свой цех</div>
+            <div class="stat-label">Без наценок посредников</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">Весь РК</div>
+            <div class="stat-label">Доставка и шеф-монтаж</div>
+        </div>
+    </div>
+
+    <!-- Направления строительства -->
+    <div class="section-title"><span>■</span> Что мы производим и строим</div>
+    
+    <div class="cards-list">
+        <div class="hangar-card">
+            <div class="hangar-header">
+                <div class="hangar-title">Каркасные ангары (прямостенные)</div>
+                <div class="hangar-tag">Максимум площади</div>
+            </div>
+            <p class="hangar-desc">
+                Металлокаркас на болтовых соединениях. Идеально для складов, производственных цехов, СТО, автобоксов и логистических центров.
+            </p>
+            <div class="specs-row">
+                <span class="spec-pill">Холодные (профлист)</span>
+                <span class="spec-pill">Тёплые (сэндвич-панели)</span>
+                <span class="spec-pill">Пролёт до 24+ м</span>
+            </div>
+        </div>
+
+        <div class="hangar-card">
+            <div class="hangar-header">
+                <div class="hangar-title">Арочные ангары (бескаркасные и каркасные)</div>
+                <div class="hangar-tag">Оптимальный бюджет</div>
+            </div>
+            <p class="hangar-desc">
+                Высокая скорость возведения и отличная снеговая устойчивость. Лучшее решение для зернохранилищ, овощехранилищ, техники и навесов.
+            </p>
+            <div class="specs-row">
+                <span class="spec-pill">Оцинкованная сталь</span>
+                <span class="spec-pill">Утепление ППУ / минвата</span>
+                <span class="spec-pill">Быстрый монтаж</span>
+            </div>
+        </div>
+
+        <div class="hangar-card">
+            <div class="hangar-header">
+                <div class="hangar-title">Сельхоз и спецобъекты под ключ</div>
+                <div class="hangar-tag">Комплектация</div>
+            </div>
+            <p class="hangar-desc">
+                Проектирование с учётом ветровых и снеговых нагрузок региона. Установка ворот, окон, вентиляции и фундаментные работы.
+            </p>
+            <div class="specs-row">
+                <span class="spec-pill">Зерносклады</span>
+                <span class="spec-pill">Фермы и МТФ</span>
+                <span class="spec-pill">Навесы и крытые токи</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мини-конструктор заявки в WhatsApp -->
+    <div class="calc-box">
+        <h2>Получить коммерческое предложение</h2>
+        <p>Выберите параметры — сообщение автоматически сформируется для отправки Гаухар в WhatsApp.</p>
+        
+        <div class="form-group">
+            <label>Тип конструкции</label>
+            <select id="hangarType">
+                <option value="Каркасный прямостенный ангар">Каркасный прямостенный ангар</option>
+                <option value="Арочный ангар">Арочный ангар</option>
+                <option value="Зернохранилище / склад">Зернохранилище / склад</option>
+                <option value="Нужна консультация по выбору">Пока не определился (нужен совет)</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Примерные размеры (Ш × Д × В)</label>
+                <input type="text" id="hangarSize" placeholder="Напр: 12х30х6 м">
+            </div>
+            <div class="form-group">
+                <label>Исполнение</label>
+                <select id="hangarWarm">
+                    <option value="Холодный (профлист)">Холодный (профлист)</option>
+                    <option value="Утеплённый (сэндвич / ППУ)">Утеплённый (тёплый)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Регион / город строительства</label>
+            <input type="text" id="hangarCity" placeholder="Например: Костанай, Астана, СКО...">
+        </div>
+
+        <button onclick="sendToWhatsApp()" class="btn btn-whatsapp" style="width: 100%; margin-top: 6px;">
+            Отправить параметры на расчёт в WhatsApp
+        </button>
+    </div>
+
+    <div class="footer">
+        Прямой контакт отдела продаж • +7 700 410 8994 (Гаухар)
+    </div>
+</div>
+
+<script>
+    function sendToWhatsApp() {
+        const type = document.getElementById('hangarType').value;
+        const size = document.getElementById('hangarSize').value.trim() || 'не указаны';
+        const warm = document.getElementById('hangarWarm').value;
+        const city = document.getElementById('hangarCity').value.trim() || 'не указан';
+
+        const text = `Здравствуйте, Гаухар! Прошу рассчитать стоимость ангара:\n` +
+                     `• Тип: ${type}\n` +
+                     `• Размеры: ${size}\n` +
+                     `• Вариант: ${warm}\n` +
+                     `• Регион строительства: ${city}`;
+
+        const url = `https://wa.me/77004108994?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank');
+    }
+
+    function downloadVCard() {
+        const vcard = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N:Гаухар;;;;',
+            'FN:Гаухар — Менеджер (Ангары)',
+            'ORG:Строительная компания (Металлоконструкции)',
+            'TITLE:Менеджер отдела продаж',
+            'TEL;TYPE=CELL,VOICE:+77004108994',
+            'NOTE:Производство и строительство каркасных и арочных металлических ангаров',
+            'END:VCARD'
+        ].join('\n');
+
+        const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Gaukhar_Angary.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
